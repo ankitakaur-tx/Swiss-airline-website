@@ -1,0 +1,12 @@
+langgraph
+langchain-core
+langchain-anthropic
+langchain-tavily
+fastembed
+numpy
+pandas
+pytz
+requests
+fastapi
+uvicorn
+python-dotenvpython-dotenv
