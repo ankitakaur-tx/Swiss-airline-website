@@ -1,6 +1,7 @@
 langgraph
 langchain-core
 langchain-anthropic
+langsmith
 langchain-tavily
 fastembed
 numpy
