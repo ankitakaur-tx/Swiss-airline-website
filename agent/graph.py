@@ -13,7 +13,6 @@ import os
 from datetime import datetime
 from typing import Annotated
 
-import langsmith
 from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import ToolMessage
 from langchain_core.prompts import ChatPromptTemplate
@@ -85,10 +84,7 @@ class Assistant:
         passenger_id = config.get("configurable", {}).get("passenger_id", None)
         state = {**state, "user_info": passenger_id}
         for _ in range(MAX_EMPTY_RETRIES):
-            invoke_config = config
-            if passenger_id:
-                invoke_config = {**config, "metadata": {"conversation_id": passenger_id}}
-            result = self.runnable.invoke(state, config=invoke_config)
+            result = self.runnable.invoke(state)
             if result.tool_calls or _has_text(result.content):
                 break
             # The LLM returned an empty response: re-prompt it for a real one.
